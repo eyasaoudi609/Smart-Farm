@@ -1,0 +1,71 @@
+Energy Scheduler Simulation
+Project Overview
+This project implements a simplified energy scheduler that predicts photovoltaic (PV) solar power generation and electricity load over 24 hours, then uses a Reinforcement Learning (RL) agent to optimize energy usage, battery charging/discharging, and minimize grid power consumption. Results are visualized interactively using Dash/Plotly.
+________________________________________
+Features
+•	Synthetic data generation simulating realistic solar and load profiles (1-minute resolution for 24h)
+•	PV and load prediction using XGBoost regression
+•	Battery energy management with max charge/discharge and efficiency
+•	Reinforcement Learning agent using Deep Q-Network (DQN)
+•	Interactive dashboard built with Dash/Plotly
+•	Dummy reward function to guide RL agent (minimize grid usage and reduce battery wear)
+________________________________________
+Installation
+Make sure Python 3.7+ is installed. Then run:
+pip install -r requirements.txt
+Manual installation:
+pip install pandas numpy scikit-learn xgboost torch dash plotly
+________________________________________
+How to Run
+Run the main simulation and launch the dashboard:
+python main.py
+This will:
+1.	Generate synthetic solar and load data
+2.	Train prediction models (XGBoost)
+3.	Train an RL agent using a dummy reward function
+4.	Run a dashboard to visualize predictions, SoC, and grid usage
+________________________________________
+Project Structure
+energy-scheduler/
+├── main.py               # Main script: prediction, RL, dashboard
+├── energy_data_24h.csv   # (Optional) Pre-generated synthetic data
+├── README.md             # Project documentation
+└── requirements.txt      # Python dependencies
+________________________________________
+Key Components
+Data Simulation
+•	1-minute resolution
+•	Bell-shaped solar curve (0 at night, peak at noon)
+•	Bi-modal load profile (peaks at morning and evening)
+Feature Engineering
+•	Time-based features (hour, minute, sine/cosine)
+•	Rolling means, lags for solar and load
+Prediction Models
+•	XGBoost Regressors with time-series cross-validation
+•	Predict next 24h of PV and load
+Battery Logic
+•	Battery with max charge/discharge rate
+•	Charging efficiency and state-of-charge (SoC) tracking
+RL Agent (DQN)
+•	Observation: [SoC, predicted load, predicted solar, time]
+•	Action: charge, discharge, or do nothing
+•	Reward: minimize grid power + penalize battery cycling
+reward = -grid_power - 0.01 * (charge_power + discharge_power)
+Dashboard
+•	Plot true vs predicted PV and load
+•	Show SoC and grid usage
+•	All using Plotly for interactive visualization
+________________________________________
+________________________________________
+Future Improvements
+•	Use real-world PV/load datasets
+•	Add dynamic pricing or weather forecast integration
+•	Upgrade reward function to cost-based optimization
+•	Implement advanced RL algorithms (PPO, A2C)
+•	Battery health cost modeling
+________________________________________
+👤 Author
+Eya Saoudi
+saoudieya08@gmail.com
+________________________________________
+
